@@ -1,0 +1,26 @@
+{
+  "source": {
+    "address": "https://vault-source.example.com",
+    "token_env": "SOURCE_VAULT_TOKEN"
+  },
+  "target": {
+    "address": "https://vault-target.example.com",
+    "token_env": "TARGET_VAULT_TOKEN"
+  },
+  "secrets": [
+    {
+      "namespace": "demo-app",
+      "vault_static_secret": "app-config-sync",
+      "destination_secret": "app-config",
+      "source": {
+        "mount": "secret",
+        "path": "legacy/demo-app/config"
+      },
+      "target": {
+        "mount": "secret",
+        "path": "apps/demo-app/config",
+        "vault_auth_ref": "target-vault-auth"
+      }
+    }
+  ]
+}

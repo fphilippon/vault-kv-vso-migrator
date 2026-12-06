@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local migration configuration and artifacts
+/inventory.json
+/migration-logs/
+/migration-run-*/
